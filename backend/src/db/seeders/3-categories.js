@@ -16,7 +16,7 @@ module.exports = {
         image: 'https://api.lorem.space/image/game?w=150&h=220',
         created_at: new Date()
       }
-    ]);
+    ], { ignoreDuplicates: true });
   },
   down: (queryInterface) => {
     if (queryInterface.context) {

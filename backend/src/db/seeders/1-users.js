@@ -19,7 +19,7 @@ module.exports = {
         role: 'customer',
         created_at: new Date()
       }
-    ]);
+    ], { ignoreDuplicates: true });
   },
   down: (queryInterface) => {
     if (queryInterface.context) {
