@@ -3,7 +3,7 @@
 ## Descripción
 Servidor API-REST en **Node.js/Express** con **Sequelize** (PostgreSQL), autenticación con **Passport** (estrategias Local y JWT), validación con **Joi** y manejo centralizado de errores.
 
-Base URL por defecto: `http://localhost:3000/api/v1`
+Base URL por defecto: `http://localhost:3005/api/v1`
 
 ---
 
@@ -18,8 +18,8 @@ Base URL por defecto: `http://localhost:3000/api/v1`
 Crea `backend/.env` (puedes copiar desde `.env.example`):
 ```
 NODE_ENV=development
-PORT=3000
-DATABASE_URL=postgres://nico:admin123@localhost:5432/my_store
+PORT=3005
+DATABASE_URL=postgres://nico:admin123@localhost:5435/my_store
 JWT_SECRET=dev_super_secret_change_me
 API_KEY=dev_api_key
 # SMTP opcional para recuperación de contraseña
@@ -35,7 +35,7 @@ Levanta Postgres y pgAdmin con Docker Compose:
 cd backend
 docker compose up -d
 ```
-- Postgres: `localhost:5432` (DB: `my_store`, USER: `nico`, PASS: `admin123`)
+- Postgres: `localhost:5435` (DB: `my_store`, USER: `nico`, PASS: `admin123`)
 - pgAdmin: `http://localhost:5050` (usuario `admin@mail.com`, pass `root`)
 
 Conectar a la DB dentro del contenedor:
@@ -56,7 +56,7 @@ npm run migrations:run
 npm run seed:all
 npm run dev
 ```
-Servidor: `http://localhost:3000`
+Servidor: `http://localhost:3005`
 
 Producción:
 ```sh
@@ -178,5 +178,24 @@ Usuarios sembrados:
 - `password authentication failed for user`: revisa `DATABASE_URL` en `.env` y que Postgres esté corriendo.
 - `Secret or key must be provided`: define `JWT_SECRET` en `.env`.
 - Docker no responde en Windows: abre Docker Desktop y habilita WSL2 (Settings → General: Use WSL 2; Resources → WSL Integration).
-- Puerto en uso: cambia `PORT` en `.env` (por ejemplo, 3001).
+- Puerto en uso: cambia `PORT` en `.env`. Este proyecto usa `3005` y Postgres en `5435` para evitar conflictos con otros proyectos.
 
+
+## Resumen de puertos del proyecto:
+
+  ┌───────────────────┬────────┐
+  │     Servicio      │ Puerto │
+  ├───────────────────┼────────┤
+  │ API (Express)     │ 3005   │
+  ├───────────────────┼────────┤
+  │ PostgreSQL (host) │ 5435   │
+  ├───────────────────┼────────┤
+  │ pgAdmin           │ 5050   │
+  └───────────────────┴────────┘
+
+  Reinicia Docker y la app:
+  docker compose down
+  docker compose up -d
+  npm run migrations:run
+  npm run seed:all
+  npm run dev
